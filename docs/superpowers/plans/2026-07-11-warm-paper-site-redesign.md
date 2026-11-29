@@ -724,3 +724,13 @@ git commit -m "fix: 完成暖纸整站视觉验收"
 - 全量 typecheck、lint、test、build 和 `git diff --check` 通过。
 - 桌面 1440×1024 与移动 390×844 浏览器验证完成。
 - `design-qa.md` 明确包含 `final result: passed`。
+
+
+## 2026-11-29 后续独立任务：在线 2FA
+
+- ✅ 本地实现与验收完成，功能提交 `1e4c0e6`，发布版本使用 `V1.0.11`。
+- `/2fa` 复用暖纸公共布局，共享导航新增在线 2FA；手机底栏顺序不变，结果紧随输入按钮。
+- 本地 Web Crypto 计算，不上传或持久化密钥，不修改数据库。支持批量密钥/otpauth、倒计时、自动刷新、复制和清空。
+- Node 22.22.2 / pnpm 10.33.1：typecheck、lint、160/160 测试、build、diff check 通过；Chrome 桌面/手机/320px 检查通过，独立审查无重要发现。
+- 新规格和详细计划：`docs/superpowers/specs/2026-11-29-online-2fa-design.md`、`docs/superpowers/plans/2026-11-29-online-2fa.md`；浏览器证据见根目录 `design-qa.md`。
+- 真实移动设备、Safari、屏幕阅读器未测试；验证码依赖设备时间与 HTTPS。原有两个未跟踪 HTML 文件保持不变。部署状态以 GitHub Actions 为准。
