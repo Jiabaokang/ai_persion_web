@@ -13,6 +13,7 @@ export const publicNavigation: PublicNavigationItem[] = [
   { to: '/blog', label: '文章', description: '读一些完整的思考', icon: 'i-carbon-document' },
   { to: '/inspiration', label: '灵感', description: '收集一闪而过的想法', icon: 'i-carbon-idea' },
   { to: '/wechat', label: '公众号', description: '在微信继续阅读', icon: 'i-carbon-chat' },
+  { to: '/2fa', label: '在线 2FA', description: '在浏览器本地获取动态验证码', icon: 'i-carbon-two-factor-authentication' },
 ]
 
 // 提供公共导航数据与当前路由高亮判断

@@ -220,3 +220,35 @@ final result: passed
 | `pnpm build` | 通过，Nitro Node Server 产物；仅保留既有第三方编辑器分块体积提示 |
 
 final result: passed
+
+
+## 2026-11-29 在线 2FA 验收
+
+功能提交：`1e4c0e6`。沿用暖纸视觉，参考 [2FA.FUN](https://2fa.fun/index.html) 的密钥输入、动态码、复制和定时刷新；算法对照 [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238) 和 [Google Key URI 格式](https://github.com/google/google-authenticator/wiki/Key-Uri-Format)。不复制账号检测等其他功能。
+
+### 自动化证据
+
+Node 22.22.2 / pnpm 10.33.1 依次执行 `pnpm typecheck`、`pnpm lint`、`pnpm test:run`、`pnpm build`，全部退出码 0；38 个测试文件、160 项测试通过。`git diff --check` 通过。构建保留既有第三方编辑器大分块提示。
+
+新增算法测试覆盖 RFC SHA1 全组、SHA256/SHA512、6 位默认值、前导零、周期边界、正确填充和无效 Base32/URI。页面行为测试覆盖批量独立报错、自动换码、编辑/清空、异步计算竞争、复制成功/失败、过期码拦截、pagehide 清理和数量上限。独立审查 4 文件 / 44 测试通过，无重要发现。
+
+### Chrome 证据
+
+使用 Codex @Chrome 复用用户现有会话，在 `http://127.0.0.1:3000/2fa` 验收生产构建。先将迁移应用到独立临时 SQLite，不接触项目原数据库；全部输入均为 RFC 公开测试密钥。
+
+| 检查 | 结果 |
+| --- | --- |
+| 1440×1024 桌面 | 暖纸侧栏高亮正确；表单、说明、结果及复制正常；无横向溢出 |
+| 390×844 手机 | 品牌栏、底栏与更多抽屉正常；在线 2FA 入口可用；无横向溢出 |
+| 320px 窄屏 | 结果与按钮未造成横向溢出 |
+| 正常密钥 + INVALID1 | 第一行显示 6 位码，第二行独立提示无效，不回显密钥 |
+| 跨 30 秒边界 | 观察到验证码自动变化，倒计时重置 |
+| 复制 | 桌面与手机视口均显示“第 1 行验证码已复制” |
+| 刷新 / 清空 | 输入及结果清空，不保留上一次密钥 |
+| 控制台 | 0 条 error / warn |
+
+手机首轮发现结果在说明之后、距离按钮过远，已移动到输入按钮下方并重新构建、运行全量检查和 Chrome 复测。viewport 临时覆盖已恢复。
+
+未检查真实手机、Safari 或读屏器。工具需要准确设备时间；生产环境使用 HTTPS。未加入扫码、密钥保存或账户同步。生产部署状态以 GitHub Actions 为准。
+
+final result: passed

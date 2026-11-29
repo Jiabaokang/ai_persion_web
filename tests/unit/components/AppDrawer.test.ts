@@ -35,11 +35,12 @@ describe('AppDrawer', () => {
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
-  it('全部 5 个栏目和后台入口都提供标题与简介', () => {
+  it('全部 6 个栏目和后台入口都提供标题与简介', () => {
     const wrapper = mountDrawer({ open: true })
     const links = wrapper.findAll('.drawer-links .drawer-link')
-    expect(links).toHaveLength(5)
-    expect(links.map(link => link.find('strong').text())).toEqual(['AI 资讯', '笔记', '文章', '灵感', '公众号'])
+    expect(links).toHaveLength(6)
+    expect(links.map(link => link.find('strong').text())).toEqual(['AI 资讯', '笔记', '文章', '灵感', '公众号', '在线 2FA'])
+    expect(links[5]?.attributes('href')).toBe('/2fa')
     for (const link of [...links, wrapper.find('.drawer-account .drawer-link')]) {
       expect(link.find('small').text().length).toBeGreaterThan(0)
     }
