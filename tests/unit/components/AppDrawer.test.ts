@@ -35,13 +35,15 @@ describe('AppDrawer', () => {
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
-  it('全部 6 个栏目和后台入口都提供标题与简介', () => {
+  it('保留 6 个栏目及简介，移除后台入口', () => {
     const wrapper = mountDrawer({ open: true })
     const links = wrapper.findAll('.drawer-links .drawer-link')
     expect(links).toHaveLength(6)
     expect(links.map(link => link.find('strong').text())).toEqual(['AI 资讯', '笔记', '文章', '灵感', '公众号', '在线 2FA'])
     expect(links[5]?.attributes('href')).toBe('/2fa')
-    for (const link of [...links, wrapper.find('.drawer-account .drawer-link')]) {
+    expect(wrapper.find('a[href^="/login"], a[href^="/admin"]').exists()).toBe(false)
+    expect(wrapper.text()).not.toContain('写作后台')
+    for (const link of links) {
       expect(link.find('small').text().length).toBeGreaterThan(0)
     }
   })

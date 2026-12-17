@@ -2,6 +2,7 @@ import { z } from 'h3-zod'
 import { eq } from 'drizzle-orm'
 import { useDB } from '~/server/utils/db'
 import { users, sessions } from '~/server/utils/schema'
+import { getAdminUsername } from '~/server/utils/admin-auth'
 import { verifyPassword } from '~/server/utils/password'
 import { useLoginRateLimiter } from '~/server/utils/rate-limit'
 import { generateSessionId, hashSessionId, SESSION_TTL_DAYS } from '~/server/utils/session'
@@ -21,7 +22,7 @@ export default defineEventHandler(async (event) => {
 
   const db = useDB()
   const user = db.select().from(users).where(eq(users.username, body.username)).get()
-  if (!user || !(await verifyPassword(body.password, user.passwordHash))) {
+  if (!user || user.username !== getAdminUsername() || !(await verifyPassword(body.password, user.passwordHash))) {
     rl.recordFailure(throttleKey)
     throw createError({ statusCode: 401, statusMessage: 'Invalid credentials' })
   }
