@@ -18,7 +18,6 @@
 .paper-sidebar__link:hover, .paper-sidebar__link.is-active, .drawer-link:hover { background: rgba(233, 222, 204, .55); color: var(--accent-terracotta-dark); }
 .paper-sidebar__link.is-active { font-weight: 600; }
 .paper-sidebar__foot { margin-top: auto; padding: 24px 12px 0; color: var(--ink-secondary); font-size: .8rem; }
-.paper-sidebar__account { display: flex; min-height: 44px; align-items: center; gap: 8px; font-size: .8rem; }
 .paper-sidebar__foot p { margin: 12px 0 0; font-family: var(--font-display); letter-spacing: .1em; }
 .paper-mobile-header, .paper-bottom-nav { display: none; }
 .paper-icon-button { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--rule-color); border-radius: 4px; color: var(--ink-secondary); font-size: 1.2rem; }
@@ -38,7 +37,6 @@
 .drawer-link > [aria-hidden] { flex: 0 0 20px; font-size: 1.2rem; }
 .drawer-link__copy strong { color: var(--ink-primary); font-size: 1rem; font-weight: 600; line-height: 1.35; }
 .drawer-link__copy small { color: var(--ink-secondary); font-size: .76rem; line-height: 1.45; }
-.drawer-account { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--rule-color); }
 @media (prefers-reduced-motion: reduce) {
   .paper-drawer-overlay-enter-active, .paper-drawer-overlay-leave-active,
   .paper-drawer-panel-enter-active, .paper-drawer-panel-leave-active { transition-duration: 0.01ms; }

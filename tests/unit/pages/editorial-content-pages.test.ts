@@ -61,8 +61,11 @@ describe('个人阅读首页', () => {
 describe('公开阅读路由与写作权限', () => {
   it('访客可以进入笔记，而灵感和后台仍要求登录', async () => {
     vi.stubGlobal('defineNuxtRouteMiddleware', (handler: unknown) => handler)
-    const fetchMe = vi.fn(async () => null)
-    vi.stubGlobal('useAuth', () => ({ user: ref(null), fetchMe }))
+    const user = ref<{ username: string } | null>(null)
+    const fetchMe = vi.fn(async () => {
+      user.value = null
+    })
+    vi.stubGlobal('useAuth', () => ({ user, fetchMe }))
     vi.stubGlobal('navigateTo', (path: string) => path)
     const { default: guard } = await import('../../../middleware/auth.global')
     const run = guard as unknown as (to: { path: string, fullPath: string }) => Promise<string | undefined>
@@ -70,6 +73,7 @@ describe('公开阅读路由与写作权限', () => {
     expect(await run({ path: '/notes/public-note', fullPath: '/notes/public-note' })).toBeUndefined()
     expect(fetchMe).not.toHaveBeenCalled()
     expect(await run({ path: '/inspiration', fullPath: '/inspiration' })).toBe('/login?redirect=%2Finspiration')
+    user.value = { username: 'stale' }
     expect(await run({ path: '/admin/posts', fullPath: '/admin/posts' })).toBe('/login?redirect=%2Fadmin%2Fposts')
   })
 })

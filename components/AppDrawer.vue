@@ -116,22 +116,6 @@ watch(() => props.open, (open) => {
             </span>
           </NuxtLink>
         </nav>
-        <div class="drawer-account">
-          <NuxtLink
-            to="/login"
-            class="drawer-link"
-            @click="close"
-          >
-            <span
-              class="i-carbon-user-avatar"
-              aria-hidden="true"
-            />
-            <span class="drawer-link__copy">
-              <strong>进入写作后台</strong>
-              <small>管理和整理自己的内容</small>
-            </span>
-          </NuxtLink>
-        </div>
       </aside>
     </Transition>
   </Teleport>

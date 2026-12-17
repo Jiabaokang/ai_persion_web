@@ -734,3 +734,9 @@ git commit -m "fix: 完成暖纸整站视觉验收"
 - Node 22.22.2 / pnpm 10.33.1：typecheck、lint、160/160 测试、build、diff check 通过；Chrome 桌面/手机/320px 检查通过，独立审查无重要发现。
 - 新规格和详细计划：`docs/superpowers/specs/2026-11-29-online-2fa-design.md`、`docs/superpowers/plans/2026-11-29-online-2fa.md`；浏览器证据见根目录 `design-qa.md`。
 - 真实移动设备、Safari、屏幕阅读器未测试；验证码依赖设备时间与 HTTPS。原有两个未跟踪 HTML 文件保持不变。部署状态以 GitHub Actions 为准。
+
+## 2026-12-17 写作后台入口与权限
+
+- [x] 从 PaperSidebar、AppDrawer 和 AppFooter 删除公开登录链接及专用样式。保留六个栏目和底栏顺序。
+- [x] 登录和启动使用同一管理员配置。会话查询同时校验账号、会话和有效期，进入写作区时重新确认权限。
+- [x] 在独立 SQLite 库验证管理员、访客和旧账号的读取及写入权限，复测手机抽屉和桌面侧栏。165 项自动化测试通过，详见 `design-qa.md`。

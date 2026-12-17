@@ -32,7 +32,7 @@ describe('AppFooter', () => {
   it('页脚优先展示 AI 资讯入口', () => {
     const wrapper = mountFooter()
     const links = wrapper.findAll('.footer-links a')
-    expect(links.length).toBe(4)
+    expect(links.map(link => link.attributes('href'))).toEqual(['/ai', '/notes', '/blog'])
     expect(links[0]?.text()).toBe('AI 资讯')
     expect(links[0]?.attributes('href')).toBe('/ai')
   })

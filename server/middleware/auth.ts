@@ -1,8 +1,5 @@
-import { and, eq, gt } from 'drizzle-orm'
-import { useDB } from '~/server/utils/db'
-import { sessions, users } from '~/server/utils/schema'
 import { getSessionIdFromCookie } from '~/server/utils/cookie'
-import { hashSessionId } from '~/server/utils/session'
+import { findAdminSession } from '~/server/utils/admin-auth'
 import { assertValidMutationRequest, getSecurityHeaders } from '~/server/utils/security'
 import { useApiRateLimiter } from '~/server/utils/rate-limit'
 
@@ -13,10 +10,6 @@ function getClientIp(event: any) {
   return getRequestHeader(event, 'x-forwarded-for')?.split(',')[0]?.trim()
     || getRequestIP(event, { xForwardedFor: false })
     || 'unknown'
-}
-
-function isApiRequest(event: any) {
-  return (event.path || '').startsWith('/api/')
 }
 
 function assertSafeWriteRequest(event: any) {
@@ -47,48 +40,22 @@ function assertSafeWriteRequest(event: any) {
   }
 }
 
-function isWriteProtected(event: any): boolean {
-  const path = event.path || ''
-  if (ALWAYS_PROTECT.some(p => path.startsWith(p))) return true
-  if (READ_WRITE_PATHS.some(p => path.startsWith(p)) && event.method !== 'GET') return true
-  return false
-}
-
-function shouldSetUser(event: any): boolean {
-  const path = event.path || ''
-  if (ALWAYS_PROTECT.some(p => path.startsWith(p))) return true
-  if (READ_WRITE_PATHS.some(p => path.startsWith(p))) return true
-  return false
-}
-
-async function getUserFromCookie(event: any) {
-  const sid = getSessionIdFromCookie(event)
-  if (!sid) return null
-  return useDB()
-    .select({ id: users.id, username: users.username })
-    .from(sessions)
-    .innerJoin(users, eq(users.id, sessions.userId))
-    .where(and(eq(sessions.id, hashSessionId(sid)), gt(sessions.expiresAt, new Date())))
-    .get()
-}
-
 export default defineEventHandler(async (event) => {
   for (const [name, value] of Object.entries(getSecurityHeaders())) setResponseHeader(event, name, value)
 
-  if (isApiRequest(event) && !useApiRateLimiter().allow(getClientIp(event))) {
+  const path = event.path.toLowerCase()
+  if (!path.startsWith('/api/')) return
+  if (!useApiRateLimiter().allow(getClientIp(event))) {
     throw createError({ statusCode: 429, statusMessage: 'Too many requests, try later' })
   }
+  assertSafeWriteRequest(event)
 
-  if (isApiRequest(event)) assertSafeWriteRequest(event)
+  const alwaysProtected = ALWAYS_PROTECT.some(prefix => path.startsWith(prefix))
+  if (!alwaysProtected && !READ_WRITE_PATHS.some(prefix => path.startsWith(prefix))) return
 
-  if (isWriteProtected(event)) {
-    const user = await getUserFromCookie(event)
-    if (!user) throw createError({ statusCode: 401, statusMessage: 'Not authenticated' })
-    event.context.user = user
-    return
+  const user = findAdminSession(getSessionIdFromCookie(event))
+  if (!user && (alwaysProtected || event.method !== 'GET')) {
+    throw createError({ statusCode: 401, statusMessage: 'Not authenticated' })
   }
-
-  if (shouldSetUser(event)) {
-    event.context.user = await getUserFromCookie(event)
-  }
+  event.context.user = user
 })

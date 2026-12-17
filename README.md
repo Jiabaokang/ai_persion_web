@@ -148,7 +148,7 @@ curl http://localhost:3000/api/health
 |---|---|---|
 | `NUXT_SESSION_SECRET` | ✅ | 会话密钥（32 字节随机串，`openssl rand -hex 32`） |
 | `NUXT_DB_PATH` | - | SQLite 文件路径（默认 `./data/db.sqlite`，生产为 `/var/lib/jbksy/data/db.sqlite`） |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | - | 首次启动自动创建的管理员账号（默认 `admin` / `admin123`，**生产务必修改**） |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | 生产必填 | 直接访问 `/admin`，仅此账号可登录。首次启动时创建账号，已有账号沿用库内密码。开发环境默认 `admin` / `admin123`。 |
 | `NUXT_OSS_*` | - | 阿里云 OSS（未启用，预留） |
 | `NUXT_PUBLIC_SITE_NAME` | - | 站点名（默认"智识花园"） |
 | `NUXT_PUBLIC_SITE_URL` | - | 站点 URL |

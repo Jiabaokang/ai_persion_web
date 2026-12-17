@@ -11,7 +11,6 @@ const year = new Date().getFullYear()
         <NuxtLink to="/ai">AI 资讯</NuxtLink>
         <NuxtLink to="/notes">笔记</NuxtLink>
         <NuxtLink to="/blog">文章</NuxtLink>
-        <NuxtLink to="/login">登录</NuxtLink>
       </div>
     </div>
   </footer>

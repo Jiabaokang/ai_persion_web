@@ -40,16 +40,6 @@ const { links, isActive } = usePublicNavigation()
     </nav>
 
     <div class="paper-sidebar__foot">
-      <NuxtLink
-        to="/login"
-        class="paper-sidebar__account"
-      >
-        <span
-          class="i-carbon-user-avatar"
-          aria-hidden="true"
-        />
-        <span>进入写作后台</span>
-      </NuxtLink>
       <p>慢慢写，慢慢长。</p>
     </div>
   </aside>
