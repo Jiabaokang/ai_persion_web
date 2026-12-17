@@ -35,13 +35,12 @@ describe('AppDrawer', () => {
     expect(wrapper.emitted('update:open')).toEqual([[false]])
   })
 
-  it('保留 6 个栏目及简介，移除后台入口', () => {
+  it('只列出 5 个公开栏目及简介，隐藏灵感与后台入口', () => {
     const wrapper = mountDrawer({ open: true })
     const links = wrapper.findAll('.drawer-links .drawer-link')
-    expect(links).toHaveLength(6)
-    expect(links.map(link => link.find('strong').text())).toEqual(['AI 资讯', '笔记', '文章', '灵感', '公众号', '在线 2FA'])
-    expect(links[5]?.attributes('href')).toBe('/2fa')
-    expect(wrapper.find('a[href^="/login"], a[href^="/admin"]').exists()).toBe(false)
+    expect(links.map(link => link.find('strong').text())).toEqual(['AI 资讯', '笔记', '文章', '公众号', '在线 2FA'])
+    expect(links.map(link => link.attributes('href'))).toEqual(['/ai', '/notes', '/blog', '/wechat', '/2fa'])
+    expect(wrapper.find('a[href^="/login"], a[href^="/admin"], a[href^="/inspiration"]').exists()).toBe(false)
     expect(wrapper.text()).not.toContain('写作后台')
     for (const link of links) {
       expect(link.find('small').text().length).toBeGreaterThan(0)

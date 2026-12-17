@@ -13,6 +13,10 @@ describe('暖纸管理后台', () => {
     expect(source).toContain('if (path.includes(\'?\')) return route.fullPath === path')
   })
 
+  it('管理导航保留私密灵感入口', () => {
+    expect(read('layouts/admin.vue')).toContain('to: \'/inspiration\', label: \'灵感\'')
+  })
+
   it('仪表盘使用编辑部摘要行', () => {
     const source = read('pages/admin/index.vue')
     expect(source).toContain('admin-stats')

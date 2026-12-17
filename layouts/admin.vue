@@ -8,6 +8,7 @@ if (!user.value) await fetchMe()
 const links = [
   { to: '/admin', label: '概览', icon: 'i-carbon-dashboard' },
   { to: '/admin/posts', label: '内容', icon: 'i-carbon-document-multiple-01' },
+  { to: '/inspiration', label: '灵感', icon: 'i-carbon-idea' },
   { to: '/admin/posts?focus=tags', label: '标签', icon: 'i-carbon-tag-group' },
 ]
 
